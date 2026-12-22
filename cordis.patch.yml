@@ -1,0 +1,9 @@
+- insert:
+    - id: session-sync-s3
+      name: dsh-session-sync-s3
+      inject: [credentials]
+      config:
+        enabled: false
+        autoSync: false
+        accessKeyIdRef: DSH_SESSION_SYNC_ACCESS_KEY_ID
+        secretAccessKeyRef: DSH_SESSION_SYNC_SECRET_ACCESS_KEY
