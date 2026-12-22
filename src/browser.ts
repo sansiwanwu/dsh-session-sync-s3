@@ -2,7 +2,7 @@ import * as ui from './client/index.tsx'
 
 const pkg = 'dsh-session-sync-s3'
 const namespace = 'sansiwanwuSyncS3'
-export const inject = [...new Set(['remote', 'typert', ...ui.inject])]
+export const inject = ['remote', 'typert']
 
 /** Register only this plugin's no-argument methods. The Gateway owns removal. */
 export async function apply(ctx: Parameters<typeof ui.apply>[0]) {
@@ -11,5 +11,7 @@ export async function apply(ctx: Parameters<typeof ui.apply>[0]) {
     invocation: { kind: 'direct' }, parameters: [], result: { mode: 'src-json' },
   }))
   await ctx.remote.$mount({ package: pkg, descriptors })
-  return ui.apply(ctx)
+  // The gateway provides the namespace only after $mount. A separate consumer
+  // can declare it without blocking the plugin that creates it.
+  await ctx.plugin({ name: 's3-sync-settings', inject: ui.inject, apply: ui.apply })
 }

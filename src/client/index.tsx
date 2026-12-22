@@ -24,6 +24,7 @@ type Form = {
 }
 type Dispose = () => void
 interface Client {
+  plugin(plugin: { name: string; inject: string[]; apply(ctx: Client): void }): PromiseLike<unknown>
   configForms: { get(entry: string): Form }
   remote: {
     $mount(options: object): Promise<unknown>
@@ -45,8 +46,8 @@ function refs(snapshot: Snapshot): Secrets {
 
 function actions(ctx: Client, form: Form) {
   return {
-    readStatus: () => ctx.remote.sansiwanwuSyncS3.status(),
-    describe: (names: string[]) => ctx.remote.credentials.describe(names),
+    readStatus: async () => ctx.remote.sansiwanwuSyncS3.status(),
+    describe: async (names: string[]) => ctx.remote.credentials.describe(names),
     async save(base: Snapshot, values: Partial<Settings>, keys: Secrets): Promise<Key> {
       if (base.revision === undefined || base.revision !== form.getSnapshot().revision) return 'changed'
       const names = refs(base)
@@ -70,7 +71,7 @@ function actions(ctx: Client, form: Form) {
 }
 
 /** The browser entry mounts the sync RPC methods before calling apply. */
-export const inject = ['slots', 'locale', 'remote', 'remote.credentials', 'configForms', 'sessions']
+export const inject = ['slots', 'locale', 'remote', 'remote.credentials', 'remote.sansiwanwuSyncS3', 'configForms', 'sessions']
 
 /** Register one keyed configuration entry and release it on plugin disposal.
  * @param ctx Browser context with the sync methods mounted.

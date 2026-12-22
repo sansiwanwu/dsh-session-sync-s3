@@ -134,8 +134,8 @@ function refs(snapshot) {
 }
 function actions(ctx, form) {
   return {
-    readStatus: () => ctx.remote.sansiwanwuSyncS3.status(),
-    describe: (names) => ctx.remote.credentials.describe(names),
+    readStatus: async () => ctx.remote.sansiwanwuSyncS3.status(),
+    describe: async (names) => ctx.remote.credentials.describe(names),
     async save(base, values, keys) {
       if (base.revision === void 0 || base.revision !== form.getSnapshot().revision) return "changed";
       const names = refs(base);
@@ -161,7 +161,7 @@ function actions(ctx, form) {
     }
   };
 }
-var inject = ["slots", "locale", "remote", "remote.credentials", "configForms", "sessions"];
+var inject = ["slots", "locale", "remote", "remote.credentials", "remote.sansiwanwuSyncS3", "configForms", "sessions"];
 function apply(ctx) {
   const form = ctx.configForms.get("session-sync-s3");
   const face = { ...actions(ctx, form), hooks: { syncConfig: form } };
@@ -313,7 +313,7 @@ function Editor({ snapshot, readStatus, describe, run, save, t }) {
 // src/browser.ts
 var pkg = "dsh-session-sync-s3";
 var namespace = "sansiwanwuSyncS3";
-var inject2 = [.../* @__PURE__ */ new Set(["remote", "typert", ...inject])];
+var inject2 = ["remote", "typert"];
 async function apply2(ctx) {
   const descriptors = ["status", "push", "pull"].map((method) => ({
     id: `${pkg}#${namespace}/${method}`,
@@ -325,6 +325,6 @@ async function apply2(ctx) {
     result: { mode: "src-json" }
   }));
   await ctx.remote.$mount({ package: pkg, descriptors });
-  return apply(ctx);
+  await ctx.plugin({ name: "s3-sync-settings", inject, apply });
 }
 return module.exports;}});

@@ -7,7 +7,7 @@
 从 [GitHub Releases](https://github.com/sansiwanwu/dsh-session-sync-s3/releases) 下载已发布版本的 `.tgz`。在提供 `dsh` 命令的环境中，用目标 profile 安装，例如：
 
 ```sh
-dsh plugin --profile desktop add ./dsh-session-sync-s3-0.1.0-alpha.1.tgz
+dsh plugin --profile desktop add ./dsh-session-sync-s3-0.1.0-alpha.2.tgz
 ```
 
 也可以在仓库根目录用 `npm ci --omit=dev --ignore-scripts` 安装运行依赖，然后在 DSH 的「插件 → 添加插件」中选择该目录。请保留目录，后续启动仍需使用它。如果 DSH 提示需要重启，请完全退出后重新打开。不要与内置了同名插件的修改版 DSH 同时使用。

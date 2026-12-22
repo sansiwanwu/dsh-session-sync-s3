@@ -11,6 +11,11 @@ test('the shipped client registers three methods and stays idle until a user act
   const client = entry.factory(id => { assert.equal(id, 'react'); return {} })
   const form = { getSnapshot: () => ({ revision: 2 }) }
   await client.apply({
+    plugin(child) {
+      assert.ok(mounted)
+      assert.ok(child.inject.includes('remote.sansiwanwuSyncS3'))
+      return child.apply(this)
+    },
     effect: fn => fn(), locale: { register() {} },
     configForms: { get(id) { assert.equal(id, 'session-sync-s3'); return form } },
     remote: {
