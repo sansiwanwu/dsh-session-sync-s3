@@ -1,0 +1,1 @@
+{"meta":{"title":"S3 session sync","description":"Upload or download all JSONL session logs using S3-compatible storage. Off by default. Use only a trusted private bucket."}}
